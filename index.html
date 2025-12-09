@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sandhya R — Portfolio</title>
+
+<style>
+  /* ====== CUSTOM THEME ====== */
+  :root{
+    --primary: #7B61FF;   /* purple */
+    --accent:  #00C2A8;   /* teal */
+    --warm:    #FFB86B;   /* warm */
+    --card-bg: rgba(5,8,20,0.55);
+    --text:    #E8F7FF;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(123,97,255,0.06), rgba(0,194,168,0.02)),
+                url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=2070&auto=format&fit=crop") 
+                no-repeat center center fixed;
+    background-size: cover;
+    line-height:1.6;
+  }
+
+  a{color:var(--accent);text-decoration:none}
+  .container{max-width:1100px;margin:0 auto;padding:20px}
+
+  /* ===== LOGIN VIEW ===== */
+  #loginView{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .login-card{
+    width:100%;max-width:450px;background: var(--card-bg);
+    padding:32px;border-radius:14px;text-align:center;backdrop-filter: blur(6px);
+    box-shadow:0 18px 50px rgba(0,0,0,0.55);
+  }
+  .brand img{
+    width:72px;height:72px;border-radius:50%;border:2px solid var(--primary);
+    object-fit:cover;
+  }
+  .brand h1{color:var(--primary);font-size:26px;margin-top:10px;font-weight:900}
+  .login-input{
+    width:100%;padding:12px;margin-top:12px;border-radius:10px;border:none;
+    background:rgba(255,255,255,0.05);color:var(--text);
+  }
+  .btn-primary{
+    background: linear-gradient(90deg,var(--primary),var(--accent));
+    color:#001523;padding:12px;border:none;border-radius:10px;cursor:pointer;font-weight:800;
+  }
+
+  /* ===== NAVBAR ===== */
+  header.site-header{
+    position:sticky;top:0;z-index:200;
+    background: rgba(4,4,10,0.35);backdrop-filter: blur(6px);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
+  }
+  .nav-left img{
+    width:48px;height:48px;border-radius:50%;border:2px solid var(--primary);
+  }
+  .site-title{
+    font-weight:900;color:var(--primary);font-size:22px;
+  }
+  nav.nav a{
+    color:var(--text);padding:8px 12px;font-weight:600;border-radius:8px;
+  }
+  nav.nav a:hover{
+    background:rgba(255,255,255,0.08);
+  }
+
+  /* ===== HERO ===== */
+  section.hero{padding:70px 20px 30px}
+  .hero-inner{
+    max-width:1000px;margin:auto;
+    display:grid;grid-template-columns:1fr 350px;gap:28px;
+  }
+  .hero-text{
+    background:rgba(255,255,255,0.02);padding:28px;border-radius:12px;
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .hero-text h2{color:var(--primary);font-size:32px;font-weight:900}
+  .cta-btn{
+    background: linear-gradient(90deg,var(--primary),var(--accent));
+    color:#001e2b;padding:12px 16px;border-radius:10px;font-weight:800;
+    border:none;cursor:pointer;
+  }
+  .cta-btn.alt{
+    background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--text);
+  }
+
+  /* ===== SECTIONS ===== */
+  section.page-section{padding:40px 20px}
+  .section-inner{
+    max-width:1000px;margin:auto;background:rgba(0,0,0,0.18);
+    border-radius:12px;padding:20px 22px;
+  }
+  .section-inner h3{color:var(--primary);font-size:26px;font-weight:900}
+
+  .project{margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .project h4{color:#fff;font-size:20px;font-weight:800}
+
+  /* ===== POPUP ===== */
+  .overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);
+    justify-content:center;align-items:center;z-index:3000;
+  }
+  .overlay.show{display:flex}
+  .overlay .card{
+    width:100%;max-width:900px;background:rgba(0,0,0,0.6);
+    padding:18px;border-radius:12px;position:relative;
+  }
+  .closeX{
+    position:absolute;right:14px;top:10px;font-size:26px;color:var(--primary);
+    cursor:pointer;font-weight:900;
+  }
+  .resume-frame{
+    width:100%;height:70vh;border:0;border-radius:10px;background:white;
+  }
+
+  /* ===== FLOATING ROHITH BUTTON ===== */
+  #rohithBtn{
+    position:fixed;bottom:20px;right:20px;
+    background:var(--warm);padding:12px 20px;color:#001523;
+    border-radius:30px;font-weight:900;cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,0.35);
+    z-index:5000;border:2px solid rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginView">
+  <div class="login-card">
+    <div class="brand">
+      <img src="sandyimg.jpeg
+" />
+      <h1>SANDHYA</h1>
+    </div>
+
+    <input id="email" class="login-input" type="email" placeholder="Enter Gmail" />
+    <input id="password" class="login-input" type="password" placeholder="Password" />
+
+    <button id="loginBtn" class="btn-primary" style="margin-top:14px">Login</button>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="site" style="display:none">
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <img src="sandyimg.jpeg
+">
+        <div class="site-title">SANDHYA R</div>
+      </div>
+
+      <nav class="nav">
+        <a onclick="scrollToId('home')">Home</a>
+        <a onclick="scrollToId('about')">About</a>
+        <a onclick="scrollToId('projects')">Projects</a>
+        <a onclick="scrollToId('resume')">Resume</a>
+        <a onclick="scrollToId('contact')">Contact</a>
+        <a id="logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2>Hi 👋 I'm Sandhya R</h2>
+        <p>B.E ECE Student with hands-on experience in Embedded Systems, Networking, MATLAB & Sensors.</p>
+
+        <button class="cta-btn" onclick="scrollToId('projects')">View Projects</button>
+        <button class="cta-btn alt" onclick="showOverlay('resumeOverlay')">View Resume</button>
+      </div>
+
+      <div class="hero-side">
+        <div style="background:rgba(0,0,0,0.3);padding:14px;border-radius:12px">
+          <h3 style="color:var(--accent)">Quick Info</h3>
+          <p><b>College:</b> KCG College of Technology</p>
+          <p><b>CGPA:</b> 8.5</p>
+          <p><b>Email:</b> sandhyarajamani910@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page-section">
+    <div class="section-inner">
+      <h3>About Me</h3>
+      <p>A motivated ECE student passionate about Embedded Systems, MATLAB, Arduino, and Networking.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+    <section id="projects" class="page-section">
+      <div class="section-inner container">
+        <h3>Featured Projects</h3>
+
+        <div class="project">
+          <h4>LISA – Lip And Sign Assistance</h4>
+          <div class="meta">Assistive communication using image & motion processing.</div>
+          <p>Implemented a system that interprets lip movements and sign gestures in real time with image and motion processing. DFT concepts and MATLAB were applied for signal analysis to improve recognition accuracy and robustness.</p>
+        </div>
+
+        <div class="project">
+          <h4>Microplastic Detection – Development of Sensor System</h4>
+          <div class="meta">Real-time microplastic detection using nanomaterial-based transducers.</div>
+          <p>Designed a low-cost sensor system for real-time microplastic detection using nanomaterial-based transducers and optical/electrochemical sensing. The system enables fast, continuous, and scalable environmental monitoring.</p>
+        </div>
+
+        <div class="project">
+          <h4>Smart PWM-Controlled LED System</h4>
+          <div class="meta">Energy-efficient lighting using LDR and op-amp control.</div>
+          <p>Developed an adaptive control using an LDR and op-amp to sense ambient light levels and modulate LED PWM, improving energy efficiency and extending LED lifespan — suitable for smart street lighting and home automation.</p>
+        </div>
+
+        <div class="project">
+          <h4>Smart Health Care Network (using Cisco Packet Tracer)</h4>
+          <div class="meta">Virtual networking for patient monitoring.</div>
+          <p>Built a virtual networking system that monitors patient vitals and sends them to a cloud server using HTTP & DNS. Configured secure data flow and remote monitoring support using Packet Tracer for easy access to health records.</p>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- RESUME SECTION -->
+  <section id="resume" class="page-section">
+    <div class="section-inner">
+      <h3>Resume</h3>
+      <button class="cta-btn" onclick="showOverlay('resumeOverlay')">Open Resume</button>
+    </div>
+  </section>
+
+ <!-- CONTACT -->
+
+    <section id="contact" class="page-section">
+
+      <div class="section-inner container">
+
+        <h3>Contact</h3>
+
+        <div class="contact-list">
+
+          <div>📞 Phone: <a href="tel:+919345226805">+91 9345226805</a></div>
+
+          <div>📧 Email: <a href="mailto:sandhyarajamani910@gmail.com">sandhyarajamani910@gmail.com</a></div>
+
+          <div>📍 Chennai, India</div>
+
+          <div style="margin-top:10px"><a href="https://www.linkedin.com/in/sandhya-sandy-7340ab301" target="_blank">LinkedIn Profile</a></div>
+
+
+
+          <div style="margin-top:18px;">
+
+            <a href="https://www.instagram.com/sandyyy._.10?igsh=bXh4bXlrbGNyZ256" target="_blank">
+
+              <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=E4405F&logoColor=white&style=for-the-badge" height="35" alt="Instagram" />
+
+            </a>
+
+            <a href="mailto:sandhyarajamani910@gmail.com">
+
+              <img src="https://img.shields.io/static/v1?message=Gmail&logo=gmail&label=&color=D14836&logoColor=white&style=for-the-badge" height="35" alt="Gmail" />
+
+            </a>
+
+            <a href="https://www.linkedin.com/in/sandhya-sandy-7340ab301?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">
+
+              <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=0077B5&logoColor=white&style=for-the-badge" height="35" alt="LinkedIn" />
+
+            </a>
+
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+<!-- RESUME POPUP -->
+<div id="resumeOverlay" class="overlay">
+  <div class="card">
+    <span class="closeX" onclick="closeOverlay('resumeOverlay')">&times;</span>
+    <h2 style="color:var(--primary);font-weight:900">Resume — Sandhya R</h2>
+
+    <a href="sandhya.pdf" download class="cta-btn" style="margin-bottom:10px;display:inline-block;">
+      ⬇️ Download PDF
+    </a>
+
+    <iframe class="resume-frame" src="sandhya.pdf"></iframe>
+  </div>
+</div>
+
+<!-- FLOATING ROHITH BUTTON -->
+<div id="rohithBtn">Rohith</div>
+
+<script>
+/* === LOGIN === */
+document.getElementById("loginBtn").addEventListener("click", () => {
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("password").value;
+
+  if (!email || !email.includes("@gmail.com")) return alert("Enter Gmail only");
+  if (!pass) return alert("Enter password");
+
+  document.getElementById("loginView").style.display = "none";
+  document.getElementById("site").style.display = "block";
+});
+
+/* === LOGOUT === */
+document.getElementById("logout").onclick = () => {
+  document.getElementById("site").style.display = "none";
+  document.getElementById("loginView").style.display = "flex";
+};
+
+/* === OVERLAYS === */
+function showOverlay(id){ document.getElementById(id).classList.add("show"); }
+function closeOverlay(id){ document.getElementById(id).classList.remove("show"); }
+
+/* === SCROLL === */
+function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:"smooth"}); }
+
+/* === ROHITH BUTTON → open PDF === */
+document.getElementById("rohithBtn").onclick = () => {
+  window.open("rohith.pdf", "_blank");
+};
+</script>
+
+</body>
+</html>
